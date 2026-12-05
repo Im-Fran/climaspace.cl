@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Clima Space",
+  url: "https://climaspace.cl/", // también en public/robots.txt y public/sitemap.xml
   tagline: "Instalación y mantención de aire acondicionado",
   whatsappE164: "56998942929", // wa.me usa el número sin +
   whatsappDisplay: "+56 9 9894 2929",
