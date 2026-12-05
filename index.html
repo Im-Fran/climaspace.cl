@@ -64,7 +64,7 @@
   <div class="wrap">
     <div>
       <div class="eyebrow">Aire acondicionado</div>
-      <h1>Tu espacio a la <em>temperatura ideal</em></h1>
+      <h1 class="thaw"><span style="--i:0">Tu</span> <span style="--i:1">espacio</span> <span style="--i:2">a</span> <span style="--i:3">la</span> <em><span style="--i:4">temperatura</span> <span style="--i:5">ideal</span></em></h1>
       <p>Instalación, mantención y relleno de refrigerante de equipos de aire acondicionado, con asesoría personalizada. Cotiza sin compromiso por WhatsApp.</p>
       <div class="cta">
         <a class="btn btn-wa" href="{{waDefault}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
@@ -76,21 +76,24 @@
         <span>Profesionales a tu servicio</span>
       </div>
     </div>
-    <svg class="unit" viewBox="0 0 440 300" aria-hidden="true">
+    <div class="unit">
+    <svg viewBox="0 0 440 300" aria-hidden="true">
       <rect x="0" y="0" width="440" height="300" fill="#0b0f10"/>
       <rect x="30" y="60" width="380" height="110" rx="16" fill="#f4f7f8"/>
       <rect x="30" y="140" width="380" height="30" rx="14" fill="#dde5e7"/>
       <rect x="52" y="152" width="336" height="6" rx="3" fill="#b9c6c9"/>
       <rect x="58" y="86" width="64" height="26" rx="4" fill="#0b0f10"/>
       <text x="90" y="105" text-anchor="middle" fill="#05c1ca" font-family="Barlow Condensed" font-weight="700" font-size="20">24°</text>
-      <g fill="#05c1ca" opacity=".9">
+      <g class="still" fill="#05c1ca" opacity=".9">
         <rect x="150" y="196" width="10" height="10"/><rect x="150" y="208" width="10" height="10"/><rect x="150" y="220" width="10" height="10"/>
         <rect x="162" y="208" width="10" height="10"/><rect x="162" y="220" width="10" height="10"/><rect x="174" y="220" width="10" height="10"/>
       </g>
-      <g stroke="#05c1ca" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7">
+      <g class="still" stroke="#05c1ca" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7">
         <path d="M230 188c10 14-10 24 0 38"/><path d="M270 188c10 14-10 24 0 38"/><path d="M310 188c10 14-10 24 0 38"/><path d="M350 188c10 14-10 24 0 38"/>
       </g>
     </svg>
+    <canvas aria-hidden="true"></canvas>
+    </div>
   </div>
 </section>
 
