@@ -1,0 +1,8 @@
+{
+  "name": "climaspace-cl",
+  "compatibility_date": "2026-12-01",
+  // Sitio estático: se publica lo que genera `npm run build`.
+  "assets": { "directory": "./dist" },
+  // Requerido por `wrangler preview` (builds de ramas distintas de dev).
+  "previews": {}
+}

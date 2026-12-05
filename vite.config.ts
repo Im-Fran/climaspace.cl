@@ -5,6 +5,7 @@ import { logoSvg } from "./src/components/logo.ts";
 // Los datos de contacto se insertan en el HTML al compilar: funcionan sin JS y salen solo de config.ts.
 const vars: Record<string, string> = {
   name: SITE.name,
+  url: SITE.url,
   waDefault: waLink(),
   waPlain: `https://wa.me/${SITE.whatsappE164}`,
   whatsappDisplay: SITE.whatsappDisplay,
@@ -18,6 +19,8 @@ const vars: Record<string, string> = {
     "@type": "HVACBusiness",
     name: SITE.name,
     description: SITE.tagline,
+    url: SITE.url,
+    image: `${SITE.url}og-image.png`,
     telephone: `+${SITE.whatsappE164}`,
     sameAs: [SITE.instagramUrl],
   }),
