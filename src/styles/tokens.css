@@ -1,0 +1,23 @@
+:root{
+  /* Marca */
+  --cyan:#05c1ca;
+  --cyan-hover:#2ad8e0;
+  --cyan-dark:#03969d;   /* acentos grandes o decorativos sobre claro */
+  --cyan-text:#02767c;   /* texto chico sobre claro: --cyan-dark no llega a AA 4.5:1 */
+  --cyan-tint:#e6fafb;
+
+  /* Neutros */
+  --ink:#000000; --night:#0b0f10; --card-dark:#12181a; --line-dark:#1f2a2d;
+  --paper:#ffffff; --mist:#f3f7f8; --text:#0d1517; --muted:#5b6c70;
+
+  /* Tipografía */
+  --font-display:'Barlow Condensed',Impact,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+
+  /* Forma y espacio */
+  --radius-sm:6px; --radius-md:10px; --radius-lg:12px;
+  --wrap:1120px; --gutter:22px;
+  --section-y:84px;
+  --shadow-card:0 14px 30px #0a2f3318;
+  --shadow-float:0 10px 26px #0006;
+}
