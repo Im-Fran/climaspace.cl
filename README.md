@@ -79,7 +79,7 @@ Si cambia el dominio, actualiza además `public/robots.txt` y `public/sitemap.xm
 
 `npm run build` genera un sitio estático en `dist/` que sirve cualquier hosting estático. El sitio asume que se publica en la raíz de `https://climaspace.cl/`.
 
-El repositorio todavía no incluye configuración de despliegue. En Cloudflare Pages, usa `npm run build` como comando de build y `dist` como directorio de salida.
+Se despliega en **Cloudflare Workers** como assets estáticos, según `wrangler.jsonc`. Workers Builds está conectado al repositorio y ejecuta `npm run build` antes de publicar.
 
 ## 🤝 Contribuir
 
