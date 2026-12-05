@@ -4,7 +4,7 @@ const columns = [4, 3, 2, 1];
 const stairs = columns
   .flatMap((height, col) =>
     Array.from({ length: height }, (_, i) =>
-      `<rect x="${64 + col * 11.5}" y="${35.5 - i * 11.5}" width="10" height="10"/>`,
+      `<rect style="--i:${col * 4 + i}" x="${64 + col * 11.5}" y="${35.5 - i * 11.5}" width="10" height="10"/>`,
     ),
   )
   .join("");

@@ -1,0 +1,46 @@
+/* Todo movimiento va dentro de esta consulta: sin ella el sitio queda estático y legible. */
+@media (prefers-reduced-motion:no-preference){
+
+/* Descongelado del título */
+.thaw span{display:inline-block;animation:thaw 1.1s both;animation-delay:calc(var(--i) * .18s)}
+@keyframes thaw{
+  0%{opacity:0;filter:blur(18px);transform:translateY(30px) scale(1.2);text-shadow:0 0 30px #bff}
+  60%{text-shadow:0 0 18px #bff}
+}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 40%,#bbffff1f 50%,transparent 60%);transform:translateX(-100%);animation:shine 3.4s 1.4s infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+
+/* Logo que se arma */
+.logo{overflow:visible}
+.logo rect{animation:drop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * .07s);transform-box:fill-box;transform-origin:center}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(90deg)}}
+.logo text{animation:slide .6s .8s both}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}}
+
+/* Tarjetas 3D con foco (las variables las pone animations.ts) */
+#servicios .card{background:radial-gradient(220px at var(--x,50%) var(--y,0%),#05c1ca33,transparent 70%),var(--mist);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .2s}
+#servicios .card:hover{transform:perspective(800px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+
+/* Proceso que se dibuja: cada paso pinta su tramo, así funciona aunque la grilla haga salto */
+.proc.anim div:before{width:54px;height:54px;display:grid;place-items:center;border-radius:8px;font-size:1.6rem;background:#dbe5e7;color:var(--text)}
+.proc.anim div:not(:last-child):after{content:"";position:absolute;top:51px;left:64px;right:10px;height:4px;background:var(--cyan);scale:0 1;transform-origin:left top}
+.proc.go div:before{animation:pop .5s both;animation-delay:calc(var(--i) * 1s)}
+.proc.go div:not(:last-child):after{animation:grow .8s linear both;animation-delay:calc(var(--i) * 1s + .2s)}
+@keyframes pop{
+  0%{background:#dbe5e7;transform:scale(.8)}
+  60%{transform:scale(1.2)}
+  100%{background:var(--cyan)}
+}
+@keyframes grow{to{scale:1}}
+/* Bajo 844px los 4 pasos no caben en fila: 2×2 en vez de 3+1 */
+@media(min-width:444px) and (max-width:843px){
+  .proc.anim{grid-template-columns:1fr 1fr}
+  .proc.anim div:nth-child(2):after{display:none}
+}
+/* Una sola columna: número a la izquierda y la línea baja hasta el siguiente */
+@media(max-width:443px){
+  .proc.anim div{padding:14px 0 14px 70px;min-height:96px}
+  .proc.anim div:before{position:absolute;left:0;top:14px}
+  .proc.anim div:not(:last-child):after{top:74px;bottom:-8px;left:25px;right:auto;width:4px;height:auto;scale:1 0}
+}
+}
