@@ -17,7 +17,10 @@
   /* Forma y espacio */
   --radius-sm:6px; --radius-md:10px; --radius-lg:12px;
   --wrap:1120px; --gutter:22px;
-  --section-y:84px;
+  /* Ritmo vertical fluido: 56 px en móvil, 84 px desde ~930 px de ancho */
+  --section-y:clamp(56px,9vw,84px);
+  /* Puntos de quiebre (CSS no admite var() en @media; se repiten tal cual):
+     460 header compacto · 600 móvil · 820 menú · 960 hero a 1 columna · 1063 grillas 2×2 */
   --shadow-card:0 14px 30px #0a2f3318;
   --shadow-float:0 10px 26px #0006;
 }
