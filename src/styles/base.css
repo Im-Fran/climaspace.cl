@@ -3,7 +3,7 @@ html{scroll-behavior:smooth}
 body{font-family:var(--font-body);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.display{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
 a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left))}
 section{padding:var(--section-y) 0;scroll-margin-top:80px}
 .eyebrow{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-text);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:22px;height:10px;background:linear-gradient(90deg,var(--cyan) 50%,transparent 50%) 0 0/10px 10px}
@@ -11,4 +11,4 @@ h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
 .lead{color:var(--muted);max-width:620px;font-size:1.05rem}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .quote a:focus-visible,#servicios a:focus-visible,#faq summary:focus-visible{outline-color:var(--cyan-text)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}

@@ -39,8 +39,10 @@ summary:after{content:"+";color:var(--cyan-text);font-size:1.4rem;line-height:1}
 details[open] summary:after{content:"–"}
 details p{color:var(--muted);margin-top:10px}
 
-.float{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--cyan);color:#001a1c;border-radius:999px;padding:14px 20px;font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-float)}
+.float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;transition:opacity .2s,transform .2s,visibility 0s;background:var(--cyan);color:#001a1c;border-radius:999px;padding:14px 20px;font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-float)}
 .float svg{width:22px;height:22px}
+/* Se esconde mientras ya hay otro botón de WhatsApp a la vista (hero y formulario) */
+.float.is-hidden{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .btn,.nav nav a,.brand,.card a,.contact-list a,footer a{min-height:44px}
 .nav nav a,.brand,.card a,.contact-list a,footer a{display:inline-flex;align-items:center}
 .card a{margin-top:6px}
