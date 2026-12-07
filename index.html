@@ -178,11 +178,11 @@
         <option>Asesoría personalizada</option>
       </select>
       <label for="nom">Tu nombre</label>
-      <input id="nom" name="nom" placeholder="Nombre y apellido" autocomplete="name">
+      <input id="nom" name="nom" placeholder="Nombre y apellido" autocomplete="name" enterkeyhint="next">
       <label for="dir">Dirección del trabajo</label>
-      <input id="dir" name="dir" placeholder="Calle, número y comuna" autocomplete="street-address">
+      <input id="dir" name="dir" placeholder="Calle, número y comuna" autocomplete="address-line1" enterkeyhint="next">
       <label for="btu">Equipo o tamaño del espacio (opcional)</label>
-      <input id="btu" name="btu" placeholder="Ej: 12.000 BTU, o 20 m²">
+      <input id="btu" name="btu" placeholder="Ej: 12.000 BTU, o 20 m²" autocomplete="off" enterkeyhint="next">
       <label for="msg">Algo más que debamos saber (opcional)</label>
       <textarea id="msg" name="msg"></textarea>
       <a id="send" class="btn btn-wa" href="{{waDefault}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</a>
