@@ -2,7 +2,8 @@
 @media (prefers-reduced-motion:no-preference){
 
 /* Descongelado del título */
-.thaw span{display:inline-block;animation:thaw 1.1s both;animation-delay:calc(var(--i) * .18s)}
+/* Corto a propósito: el título es lo primero que se lee y no debe esperar ~2 s en móvil */
+.thaw span{display:inline-block;animation:thaw .7s both;animation-delay:calc(var(--i) * .07s)}
 @keyframes thaw{
   0%{opacity:0;filter:blur(18px);transform:translateY(30px) scale(1.2);text-shadow:0 0 30px #bff}
   60%{text-shadow:0 0 18px #bff}
