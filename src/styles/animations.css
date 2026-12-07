@@ -17,7 +17,11 @@
 
 /* Tarjetas 3D con foco (las variables las pone animations.ts) */
 #servicios .card{background:radial-gradient(220px at var(--x,50%) var(--y,0%),#05c1ca33,transparent 70%),var(--mist);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .2s}
-#servicios .card:hover{transform:perspective(800px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (hover:hover){#servicios .card:hover{transform:perspective(800px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+
+/* Respuesta del FAQ al abrir */
+details[open] p{animation:fade .25s both}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
 
 /* Proceso que se dibuja: cada paso pinta su tramo, así funciona aunque la grilla haga salto */
 .proc.anim div:before{width:54px;height:54px;display:grid;place-items:center;border-radius:8px;font-size:1.6rem;background:#dbe5e7;color:var(--text)}
