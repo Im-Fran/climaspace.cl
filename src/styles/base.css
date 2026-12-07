@@ -5,7 +5,7 @@ h1,h2,h3,.display{font-family:var(--font-display);text-transform:uppercase;lette
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 section{padding:var(--section-y) 0;scroll-margin-top:80px}
-.eyebrow{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-text);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-text);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:22px;height:10px;background:linear-gradient(90deg,var(--cyan) 50%,transparent 50%) 0 0/10px 10px}
 h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
 .lead{color:var(--muted);max-width:620px;font-size:1.05rem}

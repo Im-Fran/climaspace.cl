@@ -24,10 +24,11 @@
 form{background:#fff;border-radius:12px;padding:28px;box-shadow:0 18px 40px #05363a1a}
 label{display:block;font-weight:600;font-size:.85rem;margin:0 0 6px}
 input,select,textarea{scroll-margin-top:96px;width:100%;font:inherit;padding:12px 14px;border:1.5px solid #cfdde0;border-radius:6px;background:#fff;margin-bottom:16px;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #05c1ca33}
+/* El borde cian de marca da solo ~1,9:1 sobre blanco; --cyan-text pasa AA (>4,5:1) */
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan-text);box-shadow:0 0 0 3px #05c1ca55}
 textarea{resize:vertical;min-height:84px}
 form .btn{width:100%;justify-content:center}
-.fine{font-size:.82rem;color:var(--muted);margin-top:12px;text-align:center}
+.fine{font-size:.875rem;color:var(--muted);margin-top:12px;text-align:center}
 .contact-list{list-style:none;margin-top:26px;display:grid;gap:14px}
 .contact-list li{display:flex;gap:14px;align-items:center}
 .contact-list .dot{width:40px;height:40px;background:var(--ink);border-radius:8px;display:grid;place-items:center;flex:none}
