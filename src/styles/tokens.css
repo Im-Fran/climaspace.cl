@@ -21,3 +21,9 @@
   --shadow-card:0 14px 30px #0a2f3318;
   --shadow-float:0 10px 26px #0006;
 }
+
+/* Pantallas grandes: sin esto el contenido se queda en 1120 px y se ve diminuto en 1440p/4K.
+   Se escala el rem (casi todo el texto y los espacios usan rem) y el ancho del contenido. */
+@media(min-width:1600px){:root{--wrap:1280px;--section-y:96px}}
+@media(min-width:1920px){html{font-size:112.5%}:root{--wrap:1400px;--section-y:108px}}
+@media(min-width:2400px){html{font-size:125%}:root{--wrap:1560px;--section-y:120px}}

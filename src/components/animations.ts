@@ -14,6 +14,8 @@ function airflow() {
   // El dibujo fijo del SVG queda solo como respaldo sin animación.
   unit.querySelectorAll<SVGElement>(".still").forEach((el) => (el.style.display = "none"));
 
+  // En pantallas 3x el canvas a DPR completo cuesta 2,25 veces más y no se nota: tope en 2.
+  const dpr = () => Math.min(devicePixelRatio, 2);
   const pointer = { x: -999, y: -999 };
   unit.addEventListener("pointermove", (e) => {
     const r = unit.getBoundingClientRect();
@@ -27,10 +29,10 @@ function airflow() {
   let frame = 0;
 
   function tick() {
-    const width = Math.round(canvas.clientWidth * devicePixelRatio);
+    const width = Math.round(canvas.clientWidth * dpr());
     if (canvas.width !== width) {
       canvas.width = width;
-      canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
+      canvas.height = Math.round(canvas.clientHeight * dpr());
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, canvas.width, canvas.height);
@@ -63,11 +65,17 @@ function airflow() {
     frame = requestAnimationFrame(tick);
   }
 
-  // Solo dibuja mientras el equipo está a la vista.
-  new IntersectionObserver(([entry]) => {
+  // Solo dibuja mientras el equipo está a la vista y la pestaña está activa.
+  let onScreen = false;
+  const sync = () => {
     cancelAnimationFrame(frame);
-    if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    if (onScreen && !document.hidden) frame = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    sync();
   }).observe(unit);
+  document.addEventListener("visibilitychange", sync);
 }
 
 /** La tarjeta se inclina y un brillo sigue al puntero. Solo mouse: al tocar estorba el scroll. */
